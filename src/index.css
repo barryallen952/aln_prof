@@ -100,3 +100,122 @@
   border-top: 1px solid #1e293b;
   margin: 2.5rem 0;
 }
+
+/* Slow light sweep across a certificate, left to right. */
+@keyframes sheen {
+  0% {
+    transform: translateX(-150%) skewX(-14deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(260%) skewX(-14deg);
+    opacity: 0;
+  }
+}
+.animate-sheen {
+  animation: sheen 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheen {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Indeterminate progress bar for the contact send button. The send is a
+   single network call with no progress events, so the bar reports "working",
+   not "how far". */
+@keyframes send-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+.animate-send-progress {
+  animation: send-progress 1.1s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-send-progress {
+    animation: none;
+    transform: translateX(0);
+    width: 100%;
+    opacity: 0.6;
+  }
+}
+
+/* Message-template chips pulse their own text rather than sweeping a band
+   across. Duration and delay are randomised per chip inline, which is what
+   keeps them from glowing in unison. */
+@keyframes text-glow {
+  0%,
+  20%,
+  100% {
+    opacity: 0.78;
+    text-shadow: 0 0 4px rgba(99, 102, 241, 0.35);
+  }
+  10% {
+    opacity: 1;
+    text-shadow:
+      0 0 6px rgba(199, 210, 254, 0.95),
+      0 0 14px rgba(129, 140, 248, 0.85),
+      0 0 26px rgba(99, 102, 241, 0.45);
+  }
+}
+.animate-text-glow {
+  animation-name: text-glow;
+  animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  animation-iteration-count: infinite;
+  animation-fill-mode: backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-text-glow {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Scroll containers that must stay swipeable without showing a bar — the
+   mobile section bar and the project filter row. */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* The chip border pulses on the same clock as its text, so each chip reads as
+   one object lighting up rather than a glowing word inside a static box. */
+@keyframes border-glow {
+  0%,
+  20%,
+  100% {
+    border-color: rgba(99, 102, 241, 0.28);
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+  }
+  10% {
+    border-color: rgba(165, 180, 252, 0.88);
+    box-shadow:
+      0 0 12px rgba(99, 102, 241, 0.5),
+      inset 0 0 9px rgba(99, 102, 241, 0.2);
+  }
+}
+.animate-border-glow {
+  animation-name: border-glow;
+  animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  animation-iteration-count: infinite;
+  animation-fill-mode: backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-border-glow {
+    animation: none;
+  }
+}

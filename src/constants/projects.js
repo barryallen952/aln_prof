@@ -1,10 +1,12 @@
-import minigpt from "../assets/images/minigpt.png";
-import chatwithyourpdf from "../assets/images/chatwithyourpdf_web.webp";
+import minigpt from "../assets/images/minigpt.svg";
+import blogcurator from "../assets/images/blog-curator.svg";
+import medical from "../assets/images/medical-chatbot.svg";
+import chatwithyourpdf from "../assets/images/chatwithpdf.svg";
 import ecommerce from "../assets/images/ecommerce_web.webp";
-import delivery from "../assets/images/delivery_web.webp";
+import delivery from "../assets/images/delivery-dark.webp";
 import music from "../assets/images/music_web.webp";
 import har from "../assets/images/har_web.webp";
-import padel from "../assets/images/padel_web.png";
+import padel from "../assets/images/padel-game.webp";
 import scraping from "../assets/images/scraping_web.svg";
 import vendor from "../assets/images/vendor_web.png";
 import nike from "../assets/images/nike_web.png";
@@ -20,6 +22,33 @@ export const projectCategories = [
 ];
 
 export const projects = [
+  {
+    title: "Blog Curator Agent",
+    categories: ["GenAI & NLP"],
+    featured: true,
+    description:
+      "An agentic blog-writing system built on LangGraph. Give it a topic and it first decides what kind of question it is: closed book, hybrid, or open book. Open-book topics trigger a web research pass that searches, extracts and deduplicates evidence with URLs and dates, filtered by recency. A planner then designs the post and fans out to section writers that run concurrently, each seeing only the evidence assigned to it, before a reducer assembles a cited Markdown article. Every stage, routing, searching, planning and writing, streams back to the UI as it happens. A second smaller graph powers refine mode, where you drop in an existing draft and the agent researches what changed and revises it. The whole thing is dockerized and published on Docker Hub, so it runs on any machine with Docker and no Python setup.",
+    tags: [
+      "LangGraph",
+      "Agents",
+      "Orchestrator-Worker",
+      "Web Research",
+      "Streaming",
+      "Docker",
+    ],
+    tools: [
+      "LangGraph",
+      "FastAPI",
+      "Streamlit",
+      "Gemini",
+      "DuckDuckGo",
+      "Tavily",
+      "LangSmith",
+      "Docker",
+    ],
+    image: blogcurator,
+    github: "https://github.com/rabinverse/Blog_curator",
+  },
   {
     title: "Chat with your pdf",
     categories: ["GenAI & NLP"],
@@ -51,6 +80,18 @@ export const projects = [
     github: "https://github.com/rabinverse/miniGpt",
   },
   {
+    title: "Medical Assistant Chatbot",
+    categories: ["GenAI & NLP"],
+    featured: true,
+    description:
+      "A retrieval-augmented chatbot that answers medical questions from verified medical documents rather than from model memory. Ambiguous questions are refined before retrieval so the vector search has something precise to match, and every answer comes back with its document sources and page numbers so a reader can check the claim against the original text. A safety filter turns away non-medical questions instead of guessing at them. Documents are embedded into Pinecone and inference runs on Groq.",
+    tags: ["RAG", "Vector Store", "Query Refinement", "Source Citations", "NLP"],
+    tools: ["LangChain", "Pinecone", "Groq", "Streamlit"],
+    image: medical,
+    link: "https://medicalchatbotrag-f3l4miaudcfbysxsoxkqtm.streamlit.app/",
+    github: "https://github.com/rabinverse/medical_chatbot",
+  },
+  {
     title: "Delivery Time Prediction",
     categories: ["Machine Learning"],
     featured: true,
@@ -79,6 +120,26 @@ export const projects = [
     github: "https://github.com/rabinverse/delivery_time_prediction",
   },
   {
+    title: "Padel Game Analytics",
+    categories: ["Computer Vision", "Machine Learning"],
+    featured: true,
+    description:
+      "A computer vision pipeline that watches raw padel gameplay footage and turns it into structured match data. YOLOv8 detects and tracks the players, while a custom trained ball model combined with frame differencing keeps up with a small fast moving ball that pretrained detectors kept losing. On top of that, MediaPipe pose estimation follows each player's wrists so rule based logic can label every shot as a forehand, backhand, or smash. From an 87 second rally the system logged 45 shots with timestamps and player IDs, exported everything as JSON and CSV, and generated shot distribution and timeline charts.",
+    tags: [
+      "Computer Vision",
+      "Object Detection",
+      "Object Tracking",
+      "Pose Estimation",
+      "YOLOv8",
+      "Sports Analytics",
+      "Roboflow",
+      "Custom Data Annotation",
+      "Model Fine-Tuning",
+    ],
+    tools: ["YOLOv8", "OpenCV", "MediaPipe", "NumPy", "Matplotlib", "Roboflow"],
+    image: padel,
+    github: "https://github.com/rabinverse/object-detection",
+  },{
     title: "Music Recommender",
     categories: ["Machine Learning"],
     featured: true,
@@ -99,27 +160,6 @@ export const projects = [
     link: "https://the-musicrecommender.streamlit.app/",
     github: "https://github.com/rabinverse/music_recommender",
     blog: "https://medium.com/@poudelrabin/building-a-music-recommender-system-why-recommendation-systems-are-essential-d83e888af29b",
-  },
-  {
-    title: "Padel Game Analytics",
-    categories: ["Computer Vision", "Machine Learning"],
-    featured: true,
-    description:
-      "A computer vision pipeline that watches raw padel gameplay footage and turns it into structured match data. YOLOv8 detects and tracks the players, while a custom trained ball model combined with frame differencing keeps up with a small fast moving ball that pretrained detectors kept losing. On top of that, MediaPipe pose estimation follows each player's wrists so rule based logic can label every shot as a forehand, backhand, or smash. From an 87 second rally the system logged 45 shots with timestamps and player IDs, exported everything as JSON and CSV, and generated shot distribution and timeline charts.",
-    tags: [
-      "Computer Vision",
-      "Object Detection",
-      "Object Tracking",
-      "Pose Estimation",
-      "YOLOv8",
-      "Sports Analytics",
-      "Roboflow",
-      "Custom Data Annotation",
-      "Model Fine-Tuning",
-    ],
-    tools: ["YOLOv8", "OpenCV", "MediaPipe", "NumPy", "Matplotlib", "Roboflow"],
-    image: padel,
-    github: "https://github.com/rabinverse/object-detection",
   },
   {
     title: "Human Activity Recognition",

@@ -11,7 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
-
+.mcp.json
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -23,7 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 .env
-
+unused-images
 # rm -rf dist
 # npm run build
 # npm run deploy

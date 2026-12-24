@@ -18,9 +18,9 @@ const BlogShell = ({ children }) => (
       <div className="max-w-4xl mx-auto px-4 sm:px-8 py-5 flex items-center justify-between">
         <Link
           to="/"
-          className="font-display text-2xl font-semibold tracking-tight text-slate-100 lowercase hover:text-white transition-colors"
+          className="font-display text-2xl font-semibold tracking-tight text-slate-100 hover:text-white transition-colors"
         >
-          rabin<span className="text-indigo-500">.</span>
+          Rabin<span className="text-indigo-500">.</span>
         </Link>
         <Link
           to="/"

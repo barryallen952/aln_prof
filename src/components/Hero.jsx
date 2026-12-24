@@ -1,8 +1,8 @@
 import React from "react";
-import profile_pic from "../assets/images/heroimg.png";
+import profile_pic from "../assets/images/heroimg.jpeg";
 import { HERO_CONTENT, HERO_CONTENT_ANS } from "../constants/index.js";
 import { motion } from "framer-motion";
-import { TypeAnimation } from "react-type-animation";
+import { Link } from "react-router-dom";
 
 const containerVarients = {
   hidden: { opacity: 0 },
@@ -20,25 +20,37 @@ const childVarients = {
   },
 };
 
+// Scroll cue: a mouse that clicks through to the next section, with the wheel
+// travelling inside it and the whole thing drifting on a slow loop.
 const ScrollIndicator = () => (
-  <motion.div
-    className="absolute mt-28 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0"
+  <motion.button
+    type="button"
+    onClick={() => {
+      const el = document.getElementById("about");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }}
+    aria-label="Scroll to the next section"
+    className="group mx-auto mt-12 sm:mt-16 lg:mt-24 flex flex-col items-center gap-2 cursor-pointer"
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
-    transition={{ delay: 1.5, duration: 0.8 }}
+    transition={{ delay: 1.2, duration: 0.8 }}
   >
-    {[0, 1, 2].map((i) => (
-      <div
-        key={i}
-        className="w-3 h-3 border-r-2 border-b-2 border-indigo-400 rotate-45"
-        style={{
-          animation: "pulse 1.6s ease-in-out infinite",
-          animationDelay: `${i * 0.2}s`,
-          opacity: 0,
-        }}
+    <span className="text-[9px] uppercase tracking-[0.3em] text-slate-600 group-hover:text-indigo-400 transition-colors">
+      scroll
+    </span>
+
+    <motion.span
+      className="relative flex h-9 w-[22px] items-start justify-center rounded-full border border-slate-700 group-hover:border-indigo-400 transition-colors"
+      animate={{ y: [0, 5, 0] }}
+      transition={{ duration: 2.2, ease: "easeInOut", repeat: Infinity }}
+    >
+      <motion.span
+        className="mt-1.5 block h-1.5 w-1 rounded-full bg-indigo-400"
+        animate={{ y: [0, 10, 0], opacity: [1, 0.2, 1] }}
+        transition={{ duration: 2.2, ease: "easeInOut", repeat: Infinity }}
       />
-    ))}
-  </motion.div>
+    </motion.span>
+  </motion.button>
 );
 
 const Hero = () => {
@@ -61,9 +73,12 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className="flex flex-wrap lg:flex-row-reverse items-center">
+      {/* Grid rather than a reversed flex row: on mobile the reading order is
+          text -> photo -> buttons, which a single flex row cannot express
+          because the buttons sit in the text column on desktop. */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[auto_auto] items-center gap-y-10 lg:gap-x-12 lg:gap-y-8">
         {/* Image Section */}
-        <div className="w-full lg:w-1/2 mb-16 lg:mb-0">
+        <div className="order-2 lg:order-none lg:col-start-2 lg:row-start-1 lg:row-span-2">
           <div className="flex justify-center relative">
             <motion.div
               className="relative p-2"
@@ -72,16 +87,15 @@ const Hero = () => {
               transition={{ duration: 1 }}
             >
               <div className="relative border border-indigo-500/30 bg-slate-950/50 p-2">
-                <div className="absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2 border-indigo-400" />
-                <div className="absolute -top-2 -right-2 w-6 h-6 border-t-2 border-r-2 border-indigo-400" />
-                <div className="absolute -bottom-2 -left-2 w-6 h-6 border-b-2 border-l-2 border-indigo-400" />
-                <div className="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2 border-indigo-400" />
                 <div className="group relative overflow-hidden">
-                  <div className="absolute inset-0 bg-indigo-500/10 z-10 group-hover:bg-transparent transition-colors duration-700 pointer-events-none" />
                   <motion.div
-                    className="absolute top-4 right-4 z-20 bg-slate-950/60 border border-indigo-500/30 px-2 py-1 text-[9px] text-indigo-300/90 backdrop-blur-sm pointer-events-none"
+                    className="absolute top-4 right-4 z-20 bg-slate-950/70 border border-indigo-500/30 px-2 py-1 text-[9px] text-indigo-300/90 backdrop-blur-sm pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                     animate={{ y: [0, -5, 0] }}
-                    transition={{ duration: 4, ease: "easeInOut", repeat: Infinity }}
+                    transition={{
+                      duration: 4,
+                      ease: "easeInOut",
+                      repeat: Infinity,
+                    }}
                   >
                     entity: PERSON
                     <br />
@@ -89,8 +103,8 @@ const Hero = () => {
                   </motion.div>
                   <img
                     src={profile_pic}
-                    alt="Profile Image"
-                    className="w-full max-w-[600px] lg:max-w-[480px] object-cover filter contrast-125 grayscale-[0.8] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                    alt="Rabin Poudel"
+                    className="w-full max-w-[600px] lg:max-w-[480px] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 </div>
               </div>
@@ -99,142 +113,96 @@ const Hero = () => {
         </div>
 
         {/* Text Section */}
-        <div className="w-full lg:w-1/2 lg:pl-12">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={containerVarients}
-            className="flex flex-col items-start"
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={containerVarients}
+          className="order-1 lg:order-none lg:col-start-1 lg:row-start-1 flex flex-col items-start"
+        >
+          <motion.h1
+            variants={childVarients}
+            className="font-display pb-4 lg:pl-[2px] text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-200"
           >
-            <motion.div
-              variants={childVarients}
-              className="mb-6 flex items-center gap-2 text-indigo-400 text-xs"
-            >
-              <span className="inline-block w-2 h-2 bg-indigo-500 animate-ping"></span>
-              <span>
-                Model loaded:{" "}
-                <span className="text-slate-300">Rabin_v2.5.pt</span>
+            <span className="text-slate-400">Hi, I'm</span>{" "}
+            <span className="relative inline-block group mt-6">
+              Rabin
+              <span className="font-mono absolute -top-5 left-0 text-[10px] bg-indigo-500/20 text-indigo-300 px-1 border border-indigo-500/50 rounded-sm uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                B-PER
               </span>
-            </motion.div>
-
-            <motion.h1
-              variants={childVarients}
-              className="font-display pb-4 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-200"
-            >
-              <span className="relative inline-block group mt-6">
-                Rabin
-                <span className="font-mono absolute -top-5 left-0 text-[10px] bg-indigo-500/20 text-indigo-300 px-1 border border-indigo-500/50 rounded-sm uppercase tracking-wider">
-                  B-PER
-                </span>
-              </span>{" "}
-              <span className="relative inline-block group mt-6">
-                Poudel
-                <span className="font-mono absolute -top-5 left-0 text-[10px] bg-indigo-500/20 text-indigo-300 px-1 border border-indigo-500/50 rounded-sm uppercase tracking-wider">
-                  I-PER
-                </span>
+            </span>{" "}
+            <span className="relative inline-block group mt-6">
+              Poudel
+              <span className="font-mono absolute -top-5 left-0 text-[10px] bg-indigo-500/20 text-indigo-300 px-1 border border-indigo-500/50 rounded-sm uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                I-PER
               </span>
-            </motion.h1>
+            </span>
+          </motion.h1>
 
-            <motion.div
-              variants={childVarients}
-              className="mb-8 flex flex-wrap items-center gap-2 text-sm"
-            >
-              <span className="text-slate-500">{"{"}</span>
-              <span className="text-indigo-300">"role"</span>
-              <span className="text-slate-500">:</span>
-              <span className="bg-slate-900 border border-slate-700 px-2 py-1 text-emerald-400">
-                <TypeAnimation
-                  sequence={[
-                    '"NLP Practitioner"',
-                    2000,
-                    '"ML Systems Builder"',
-                    2000,
-                    '"AI Researcher"',
-                    2000,
-                  ]}
-                  wrapper="span"
-                  speed={50}
-                  repeat={Infinity}
-                />
-              </span>
-              <span className="text-slate-500">{"}"}</span>
-            </motion.div>
-
-            <motion.div
-              variants={childVarients}
-              className="w-full max-w-lg mb-10 bg-slate-900/30 border-l-2 border-indigo-500/50 pl-4 py-2"
-            >
-              <div className="mb-4">
-                <p className="text-slate-500 text-[10px] uppercase tracking-wider mb-2">
-                  Driven by a simple question:
-                </p>
-                <p className="text-slate-300 text-sm leading-relaxed">
-                  {HERO_CONTENT}
-                </p>
-              </div>
-              <div className="relative mt-4 bg-slate-950 p-4 border border-slate-800">
-                <p className="text-slate-500 text-[10px] uppercase tracking-wider mb-2">
-                  Generated_Output:
-                </p>
-                <p className="text-indigo-200 text-sm leading-relaxed">
-                  {HERO_CONTENT_ANS}
-                </p>
-                <div className="absolute top-2 right-2 flex gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-slate-700 animate-bounce"></span>
-                  <span
-                    className="w-1.5 h-1.5 rounded-full bg-slate-700 animate-bounce"
-                    style={{ animationDelay: "0.1s" }}
-                  ></span>
-                  <span
-                    className="w-1.5 h-1.5 rounded-full bg-slate-700 animate-bounce"
-                    style={{ animationDelay: "0.2s" }}
-                  ></span>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              variants={childVarients}
-              className="flex items-center gap-4"
-            >
-              <a
-                href="https://drive.google.com/file/d/1lHKmEiQo-mSIvNXfegg4Fo0gIhw3BY9h/view?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 bg-slate-900 border border-slate-700 hover:border-indigo-500 px-6 py-3 text-xs text-slate-300 transition-colors"
-              >
-                <span className="text-indigo-400 font-bold">GET</span>
-                <span>CV</span>
-                <svg
-                  className="w-4 h-4 ml-2 text-slate-500 group-hover:text-indigo-400 transition-colors"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="square"
-                    strokeLinejoin="miter"
-                    strokeWidth={2}
-                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-                  />
-                </svg>
-              </a>
-
-              <button
-                onClick={() => {
-                  const el = document.getElementById("projects");
-                  if (el) el.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="group flex items-center gap-2 bg-indigo-500 hover:bg-indigo-400 text-slate-950 px-6 py-3 text-xs font-bold uppercase tracking-widest transition-colors"
-              >
-                View Work
-                <span className="group-hover:translate-x-1 transition-transform">
-                  →
-                </span>
-              </button>
-            </motion.div>
+          <motion.div variants={childVarients} className="mb-8">
+            <p className="text-slate-400 text-sm sm:text-base tracking-tight">
+              Machine learning engineer
+              <span className="text-indigo-500 mx-2">·</span>
+              Natural language processing
+            </p>
           </motion.div>
-        </div>
+
+          <motion.div
+            variants={childVarients}
+            className="w-full max-w-lg mb-10 border-l-2 border-indigo-500/50 pl-5 py-1"
+          >
+            <p className="text-slate-500 text-[10px] uppercase tracking-[0.18em] mb-3">
+              Driven by a simple question:
+            </p>
+            <p className="font-display text-slate-100 text-xl sm:text-2xl leading-snug tracking-tight mb-4">
+              {HERO_CONTENT}
+            </p>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              {HERO_CONTENT_ANS}
+            </p>
+          </motion.div>
+        </motion.div>
+
+        {/* Buttons — after the photo on mobile, under the text on desktop */}
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, delay: 0.75 }}
+          className="order-3 lg:order-none lg:col-start-1 lg:row-start-2 flex flex-wrap items-center gap-3 sm:gap-4"
+        >
+          <Link
+            to="/cv"
+            className="group flex items-center gap-2 bg-slate-900 border border-slate-700 hover:border-indigo-500 px-6 py-3 text-xs text-slate-300 transition-colors"
+          >
+            <span className="text-indigo-400 font-bold">View</span>
+            <span>CV</span>
+            <svg
+              className="w-4 h-4 ml-2 text-slate-500 group-hover:text-indigo-400 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+                strokeWidth={2}
+                d="M7 17L17 7M8 7h9v9"
+              />
+            </svg>
+          </Link>
+
+          <button
+            onClick={() => {
+              const el = document.getElementById("projects");
+              if (el) el.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="group flex items-center gap-2 bg-indigo-500 hover:bg-indigo-400 text-slate-950 px-6 py-3 text-xs font-bold uppercase tracking-widest transition-colors"
+          >
+            View my work
+            <span className="group-hover:translate-x-1 transition-transform">
+              →
+            </span>
+          </button>
+        </motion.div>
       </div>
 
       <ScrollIndicator />

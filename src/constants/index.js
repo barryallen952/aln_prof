@@ -1,4 +1,5 @@
 import { FaGithub, FaLinkedin, FaTwitter, FaMediumM } from "react-icons/fa";
+import { cvLinks } from "./cv.js";
 
 export const profile = {
   name: "Rabin Poudel",
@@ -6,8 +7,8 @@ export const profile = {
   lastName: "Poudel",
   roles: ['"NLP Practitioner"', '"ML Systems Builder"', '"AI Researcher"'],
   location: "Kathmandu, Nepal",
-  cvLink:
-    "https://drive.google.com/file/d/1lHKmEiQo-mSIvNXfegg4Fo0gIhw3BY9h/view?usp=sharing",
+  // derived, so the Drive ID lives only in constants/cv.js
+  cvLink: cvLinks.view,
   available: true,
 };
 
@@ -42,5 +43,5 @@ export const socials = [
   },
 ];
 
-export const HERO_CONTENT = ` How can AI make this better? `;
-export const HERO_CONTENT_ANS = `I build machine learning solutions that answer it.`;
+export const HERO_CONTENT = `How can AI make this better?`;
+export const HERO_CONTENT_ANS = `I build machine learning solutions that answer it. Large language models, NLP systems, and the evaluation that decides whether any of it held.`;

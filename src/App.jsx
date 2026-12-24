@@ -5,6 +5,8 @@ import About from "./components/About";
 import Technologies from "./components/Technologies";
 import Projects from "./components/Projects";
 import Experience from "./components/ResumeSection";
+import Awards from "./components/Awards";
+import Certifications from "./components/Certifications";
 import Writing from "./components/Writing";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -46,8 +48,10 @@ function App() {
           <Hero />
           <About />
           <Technologies />
+          <Awards />
           <Projects />
           <Experience />
+          <Certifications />
           <Writing />
           <Contact />
           <Footer />
