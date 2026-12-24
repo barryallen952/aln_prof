@@ -1,9 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import Home_Logo from "../assets/images/logo.jpg";
 import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { BookOpen } from "lucide-react";
+import { BookOpen, FileText } from "lucide-react";
 
 const Navbar = () => {
   return (
@@ -16,22 +15,20 @@ const Navbar = () => {
           <a
             href="/"
             aria-label="Home"
-            className="relative block overflow-hidden  transition-colors p-1 bg-slate-950 shadow-[0_0_15px_rgba(0,0,0,0.5)]"
+            className="group relative inline-flex items-baseline gap-1 px-1"
           >
-            <div className="absolute top-0 left-0 w-1.5 h-1.5 border-t-2 border-l-2 border-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-            <div className="absolute  bottom-0 right-0 w-1.5 h-1.5  border-b-2 border-r-2 border-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-            <img
-              src={Home_Logo}
-              alt="Home Logo"
-              className="text-4xl filter grayscale group-hover:grayscale-0 transition-all duration-500"
-              width={70}
-              height={42}
-            />
+            <span className="font-display text-2xl font-semibold tracking-tight text-slate-100 group-hover:text-white transition-colors">
+              Rabin
+            </span>
+            <span className="text-indigo-500 text-2xl leading-none">.</span>
+            <span className="absolute -bottom-1 left-1 h-px w-0 bg-indigo-500 transition-all duration-500 group-hover:w-[calc(100%-0.5rem)]" />
           </a>
         </div>
 
         {/* Right Section: Terminal-style social links */}
         <div className="flex items-center justify-center gap-3 text-xl">
+          
+
           <Link
             to="/blogs"
             aria-label="Blog"
@@ -52,9 +49,7 @@ const Navbar = () => {
             className="flex items-center gap-2 px-3 py-1.5 bg-slate-900 border border-slate-800 hover:border-indigo-500/50 text-slate-400 hover:text-indigo-400 transition-all duration-300 group"
           >
             <FaLinkedin className="text-indigo-500 group-hover:scale-110 transition-transform" />
-            <span className="hidden md:block text-[10px] tracking-widest uppercase font-semibold">
-              --in
-            </span>
+            
           </a>
 
           <a
@@ -77,9 +72,7 @@ const Navbar = () => {
             >
               <FaGithub className="text-indigo-500 group-hover:scale-110 transition-transform" />
             </motion.div>
-            <span className="hidden md:block text-[10px] tracking-widest uppercase font-semibold">
-              --git
-            </span>
+           
           </a>
         </div>
       </nav>

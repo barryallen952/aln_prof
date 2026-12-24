@@ -36,7 +36,12 @@ const readingTime = (text) => {
 
 // Local cover support: `cover: src/assets/images/foo.webp` (or just `foo.webp`)
 // resolves to the bundled asset URL. Full http(s) URLs pass through untouched.
-const coverFiles = import.meta.glob("../assets/images/*", {
+//
+// Scoped to .webp on purpose. This glob is eager, so every file it matches is
+// emitted into the build whether or not a post uses it; globbing the whole
+// folder was shipping the full-size source images (certificates, raw
+// screenshots) to every visitor. Local blog covers must be .webp.
+const coverFiles = import.meta.glob("../assets/images/*.webp", {
   query: "?url",
   import: "default",
   eager: true,

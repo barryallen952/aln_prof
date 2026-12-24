@@ -4,7 +4,7 @@ import { profile } from "../constants/index.js";
 
 const focusAreas = [
   { label: "GenAI / LLM Systems", detail: "RAG pipelines, agents, fine-tuning" },
-  { label: "NLP", detail: "transformers, low-resource languages" },
+  { label: "NLP", detail: "transformers, low-resource inference" },
   { label: "ML Engineering", detail: "training, evaluation, MLOps" },
 ];
 
@@ -39,61 +39,37 @@ const About = () => {
               <span className="text-indigo-500">Built from Nepal.</span>
             </h2>
 
-            <p className="text-slate-500 text-[13px] leading-relaxed max-w-xl border-l-2 border-indigo-950 pl-5">
-              I train models, break them, and ship the ones that survive. My
-              work sits at the intersection of{" "}
-              <span className="text-slate-400">large language models</span>,{" "}
-              <span className="text-slate-400">NLP systems</span>, and
-              real-world ML, from fine-tuning transformers to building RAG
-              pipelines that actually hold up in production. I'm drawn to the
-              hard problems: low-resource languages, evaluation that matters,
-              systems that reason.
+            <p className="text-slate-400 text-[15px] leading-[1.75] max-w-xl border-l-2 border-indigo-950 pl-5">
+              My work sits at the intersection of{" "}
+              <span className="text-slate-200">large language models</span>,{" "}
+              <span className="text-slate-200">NLP systems</span>, and
+              real-world machine learning from fine-tuning models to
+              building RAG pipelines that hold up in production.
               <br />
               <br />
-              Studying Computer Engineering at{" "}
-              <span className="text-slate-400">
-                Tribhuvan University · IOE
-              </span>
-              , building in public from the Himalayas.
+              I'm drawn to the hard problems: low-resource training and
+              inference, evaluation that measures something real, and systems
+              that reason rather than recite. Studying Computer Engineering at{" "}
+              <span className="text-slate-200">Tribhuvan University · IOE</span>
+              , building in public from Nepal.
             </p>
-
-            <div className="flex flex-wrap gap-2 mt-7">
-              {["PyTorch", "LangChain", "Transformers", "RAG", "FastAPI", "Nepal 🏔"].map(
-                (t) => (
-                  <span
-                    key={t}
-                    className="text-[10px] tracking-widest uppercase text-indigo-500 border border-indigo-950 px-2.5 py-1 rounded-sm"
-                  >
-                    {t}
-                  </span>
-                ),
-              )}
-            </div>
           </div>
 
           {/* Right: model card */}
           <div className="relative bg-slate-950 border border-slate-800 hover:border-indigo-500/40 transition-colors">
-            <div className="bg-slate-900 border-b border-slate-800 px-4 py-2 flex items-center justify-between text-[10px] uppercase tracking-wider">
-              <span className="text-indigo-400"></span>
+            <div className="bg-slate-900 border-b border-slate-800 px-4 py-2.5 flex items-center justify-end text-[11px] tracking-wider">
               <span className="flex items-center gap-2 text-emerald-400">
-                <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-                {profile.available ? "open_to_work: true" : "status: busy"}
+                <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
+                {profile.available
+                  ? "Open to work · Available now"
+                  : "Not taking new work right now"}
               </span>
             </div>
 
             <div className="p-6 flex flex-col gap-5 text-sm">
               <div>
-                <p className="text-slate-500 text-[10px] uppercase tracking-wider mb-2">
-                  domain:
-                </p>
-                <p className="text-indigo-200 font-bold">
-                  Artificial Intelligence / Machine Learning
-                </p>
-              </div>
-
-              <div>
-                <p className="text-slate-500 text-[10px] uppercase tracking-wider mb-2">
-                  focus_areas:
+                <p className="text-slate-500 text-[11px] uppercase tracking-[0.18em] mb-3">
+                  Focus areas
                 </p>
                 <ul className="flex flex-col gap-2">
                   {focusAreas.map((area) => (
@@ -105,10 +81,10 @@ const About = () => {
                         -
                       </span>
                       <span>
-                        <span className="text-slate-200 text-xs font-semibold">
+                        <span className="text-slate-200 text-[13px] font-semibold">
                           {area.label}
                         </span>
-                        <span className="text-slate-500 text-[11px] block">
+                        <span className="text-slate-500 text-xs block mt-0.5">
                           {area.detail}
                         </span>
                       </span>
@@ -119,16 +95,16 @@ const About = () => {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-slate-500 text-[10px] uppercase tracking-wider mb-1">
-                    location:
+                  <p className="text-slate-500 text-[11px] uppercase tracking-[0.18em] mb-1.5">
+                    Location
                   </p>
-                  <p className="text-slate-300 text-xs">{profile.location}</p>
+                  <p className="text-slate-300 text-[13px]">{profile.location}</p>
                 </div>
                 <div>
-                  <p className="text-slate-500 text-[10px] uppercase tracking-wider mb-1">
-                    education:
+                  <p className="text-slate-500 text-[11px] uppercase tracking-[0.18em] mb-1.5">
+                    Education
                   </p>
-                  <p className="text-slate-300 text-xs">
+                  <p className="text-slate-300 text-[13px]">
                     B.E. Computer, TU · IOE
                   </p>
                 </div>

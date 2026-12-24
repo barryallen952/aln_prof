@@ -6,14 +6,20 @@ import {
   Github,
   Star,
   BookOpen,
-  Maximize2,
   Wrench,
   X,
+  Maximize2,
 } from "lucide-react";
 
 const cn = (...classes) => classes.filter(Boolean).join(" ");
 
 const MAX_VISIBLE = 9;
+
+// Authored SVG plates get contained, photographs get cropped. Vite inlines
+// small SVGs as data URLs, so the extension alone is not enough to spot them.
+const isPlate = (src) =>
+  typeof src === "string" &&
+  (src.endsWith(".svg") || src.startsWith("data:image/svg+xml"));
 
 const ProjectCard = ({ project, index, isVisible, onOpen }) => (
   <button
@@ -31,12 +37,25 @@ const ProjectCard = ({ project, index, isVisible, onOpen }) => (
   >
     {/* Thumbnail */}
     <div className="relative h-56 overflow-hidden">
-      <img
-        src={project.image}
-        alt={`${project.title}, AI/ML project by Rabin Poudel`}
-        loading="lazy"
-        className="w-full h-full object-cover filter grayscale contrast-110 brightness-75 group-hover:grayscale-0 group-hover:brightness-90 scale-105 group-hover:scale-110 transition-all duration-700 pointer-events-none"
-      />
+      {project.image ? (
+        <img
+          src={project.image}
+          alt={`${project.title}, AI/ML project by Rabin Poudel`}
+          loading="lazy"
+          className={cn(
+            "w-full h-full transition-transform duration-700 pointer-events-none",
+            isPlate(project.image)
+              ? "object-contain bg-[#020617] p-1"
+              : "object-cover scale-[1.02] group-hover:scale-105",
+          )}
+        />
+      ) : (
+        <div className="w-full h-full flex items-center justify-center bg-slate-900/60 border-b border-slate-800">
+          <span className="font-display text-2xl text-slate-700 px-6 text-center leading-tight">
+            {project.title}
+          </span>
+        </div>
+      )}
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent pointer-events-none" />
 
       {/* Top row */}
@@ -44,46 +63,46 @@ const ProjectCard = ({ project, index, isVisible, onOpen }) => (
         {project.categories.map((category) => (
           <span
             key={category}
-            className="px-2 py-0.5 bg-slate-950/70 backdrop-blur-sm border border-slate-700 text-indigo-300 text-[9px] uppercase tracking-widest"
+            className="px-1 py-px bg-slate-950/70 backdrop-blur-sm border border-slate-700 text-indigo-300 text-[7px] uppercase tracking-[0.1em]"
           >
             {category}
           </span>
         ))}
         {project.featured && (
-          <span className="flex items-center gap-1 px-2 py-0.5 bg-amber-400/10 border border-amber-400/40 text-amber-300 text-[9px] uppercase tracking-widest">
-            <Star className="w-2.5 h-2.5 fill-amber-300" /> Featured
+          <span className="flex items-center gap-0.5 px-1 py-px bg-amber-400/10 border border-amber-400/40 text-amber-300 text-[7px] uppercase tracking-[0.1em]">
+            <Star className="w-2 h-2 fill-amber-300" /> Featured
           </span>
         )}
       </div>
 
-      {/* Hover overlay — slides up over the image (no layout shift) */}
-      <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-slate-950 via-slate-950/95 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out pointer-events-none">
-        <p className="text-slate-300 text-[13px] leading-relaxed line-clamp-2 mb-3">
+      {/* Expand cue. The whole card is the button, so this only has to say so —
+          hence aria-hidden and no nested interactive element. */}
+      <div
+        aria-hidden="true"
+        className="absolute top-3 right-3 z-10 flex items-center gap-1.5 border border-indigo-500/40 bg-slate-950/80 px-1.5 py-1 text-[8px] uppercase tracking-[0.12em] text-indigo-200 opacity-0 backdrop-blur-sm transition-all duration-300 translate-y-1 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+      >
+        <Maximize2 className="w-2.5 h-2.5" />
+        Expand
+      </div>
+
+      {/* Hover overlay, desktop only. `hidden` keeps it out of the a11y tree on
+          phones, so the copy below is not announced twice. */}
+      <div className="hidden lg:block absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-slate-950 via-slate-950/95 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out pointer-events-none">
+        <p className="text-slate-300 text-[13px] leading-relaxed line-clamp-2">
           {project.description}
         </p>
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5">
-            {project.tags.slice(0, 3).map((tag, i) => (
-              <span
-                key={i}
-                className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 bg-indigo-500/15 border border-indigo-500/40 text-indigo-200 font-semibold"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-          <span className="flex items-center gap-1 text-indigo-300 text-[9px] uppercase tracking-widest shrink-0">
-            <Maximize2 className="w-3 h-3" /> View
-          </span>
-        </div>
       </div>
     </div>
 
-    {/* Body — fixed, title only */}
+    {/* Body. Below lg the description lives here, under the title, because a
+        touch device never fires the hover that reveals the overlay. */}
     <div className="p-5">
       <h3 className="font-display text-xl font-semibold text-slate-100 leading-tight tracking-tight group-hover:text-white transition-colors">
         {project.title}
       </h3>
+      <p className="lg:hidden mt-2 text-slate-400 text-[13px] leading-relaxed line-clamp-2">
+        {project.description}
+      </p>
     </div>
   </button>
 );
@@ -107,18 +126,10 @@ const ProjectModal = ({ project, onClose }) => (
       transition={{ type: "spring", stiffness: 260, damping: 24 }}
       onClick={(e) => e.stopPropagation()}
     >
-      {/* Corner brackets */}
-      <div className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-indigo-400/70 z-20 pointer-events-none" />
-      <div className="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-indigo-400/70 z-20 pointer-events-none" />
-      <div className="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-indigo-400/70 z-20 pointer-events-none" />
-      <div className="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-indigo-400/70 z-20 pointer-events-none" />
 
       {/* Header bar */}
       <div className="sticky top-0 z-10 flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800">
-        <span className="text-[10px] uppercase tracking-widest text-indigo-400 flex items-center gap-2">
-          <span className="w-1.5 h-1.5 bg-indigo-500 animate-pulse" />
-          project_details.json
-        </span>
+        <span />
         <button
           type="button"
           onClick={onClose}
@@ -131,24 +142,37 @@ const ProjectModal = ({ project, onClose }) => (
 
       {/* Image */}
       <div className="relative h-52 sm:h-64 overflow-hidden border-b border-slate-800">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="w-full h-full object-cover"
-        />
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={project.title}
+            className={cn(
+              "w-full h-full",
+              isPlate(project.image)
+                ? "object-contain bg-[#020617]"
+                : "object-cover",
+            )}
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center bg-slate-900/60">
+            <span className="font-display text-3xl text-slate-700 px-8 text-center leading-tight">
+              {project.title}
+            </span>
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent pointer-events-none" />
         <div className="absolute top-3 left-3 flex items-center gap-2">
           {project.categories.map((category) => (
             <span
               key={category}
-              className="px-2 py-0.5 bg-slate-950/70 backdrop-blur-sm border border-slate-700 text-indigo-300 text-[9px] uppercase tracking-widest"
+              className="px-1 py-px bg-slate-950/70 backdrop-blur-sm border border-slate-700 text-indigo-300 text-[7px] uppercase tracking-[0.1em]"
             >
               {category}
             </span>
           ))}
           {project.featured && (
-            <span className="flex items-center gap-1 px-2 py-0.5 bg-amber-400/10 border border-amber-400/40 text-amber-300 text-[9px] uppercase tracking-widest">
-              <Star className="w-2.5 h-2.5 fill-amber-300" /> Featured
+            <span className="flex items-center gap-0.5 px-1 py-px bg-amber-400/10 border border-amber-400/40 text-amber-300 text-[7px] uppercase tracking-[0.1em]">
+              <Star className="w-2 h-2 fill-amber-300" /> Featured
             </span>
           )}
         </div>
@@ -160,51 +184,23 @@ const ProjectModal = ({ project, onClose }) => (
           {project.title}
         </h3>
 
-        {/* Overview */}
-        <div className="mb-7">
-          <p className="text-[11px] mb-2">
-            <span className="text-slate-600">"</span>
-            <span className="text-indigo-300">overview</span>
-            <span className="text-slate-600">":</span>
-          </p>
-          <p className="text-slate-300 text-sm leading-relaxed border-l-2 border-indigo-500/40 pl-4">
-            {project.description}
-            <span className="inline-block w-[7px] h-4 bg-indigo-400/80 ml-1 align-middle animate-pulse" />
-          </p>
-        </div>
-
-        {/* Tags */}
-        <div className="mb-8">
-          <div className="flex flex-wrap gap-1.5">
-            {project.tags.map((tag, i) => (
-              <span
-                key={i}
-                className="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 font-semibold"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
+        <p className="text-slate-300 text-sm leading-relaxed mb-7">
+          {project.description}
+        </p>
 
         {/* Tools used */}
         {project.tools?.length > 0 && (
           <div className="mb-8">
-            <p className="text-[11px] mb-3 flex items-center gap-1.5">
+            <p className="text-[10px] uppercase tracking-[0.18em] text-slate-500 mb-3 flex items-center gap-1.5">
               <Wrench className="w-3 h-3 text-emerald-400" />
-              <span className="text-slate-600">$</span>
-              <span className="text-emerald-300">pip install</span>
-              <span className="text-slate-600">--tools</span>
+              Built with
             </p>
             <div className="flex flex-wrap gap-1.5">
               {project.tools.map((tool, i) => (
                 <span
                   key={i}
-                  className="group/tool inline-flex items-center gap-1 text-[10px] px-2 py-1 bg-emerald-500/[0.07] border border-emerald-500/25 text-emerald-200/90 hover:border-emerald-400/60 hover:text-emerald-200 transition-colors"
+                  className="inline-flex items-center text-[10px] px-2 py-1 border border-slate-800 text-slate-400"
                 >
-                  <span className="text-emerald-500/70 group-hover/tool:text-emerald-400">
-                    #
-                  </span>
                   {tool}
                 </span>
               ))}
@@ -221,7 +217,7 @@ const ProjectModal = ({ project, onClose }) => (
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-indigo-500 hover:bg-indigo-400 text-slate-950 px-4 py-2.5 text-[11px] font-bold uppercase tracking-widest transition-colors"
             >
-              <ExternalLink className="w-4 h-4" /> Live Demo
+              <ExternalLink className="w-4 h-4" /> Try
             </a>
           )}
           {project.blog && (
@@ -231,7 +227,7 @@ const ProjectModal = ({ project, onClose }) => (
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 border border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/10 px-4 py-2.5 text-[11px] font-bold uppercase tracking-widest transition-colors"
             >
-              <BookOpen className="w-4 h-4" /> Read Blog
+              <BookOpen className="w-4 h-4" /> Blog
             </a>
           )}
           {project.github && (
@@ -241,7 +237,7 @@ const ProjectModal = ({ project, onClose }) => (
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 border border-slate-700 text-slate-300 hover:border-indigo-500 hover:text-indigo-300 px-4 py-2.5 text-[11px] font-bold uppercase tracking-widest transition-colors ml-auto"
             >
-              <Github className="w-4 h-4" /> Source Code
+              <Github className="w-4 h-4" /> Code
             </a>
           )}
         </div>
@@ -307,10 +303,6 @@ const ProjectsSection = () => {
                 : "opacity-0 translate-y-12",
             )}
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-slate-900 border border-slate-700 mb-6 text-xs text-indigo-400 uppercase tracking-widest">
-              <span className="w-2 h-2 bg-indigo-500 animate-pulse" />
-              experiment_logs.csv
-            </div>
             <h2 className="font-display text-4xl md:text-5xl font-semibold text-slate-100 mb-6 tracking-tight">
               Projects
             </h2>
@@ -323,7 +315,9 @@ const ProjectsSection = () => {
         {/* Category filter */}
         <div
           className={cn(
-            "flex flex-wrap justify-center gap-2 mb-14 transition-all duration-1000",
+            "flex gap-2 mb-14 transition-all duration-1000",
+            "-mx-4 px-4 overflow-x-auto hide-scrollbar sm:mx-0 sm:px-0",
+            "sm:flex-wrap sm:justify-center sm:overflow-visible",
             isVisible ? "opacity-100" : "opacity-0",
           )}
         >
@@ -335,7 +329,7 @@ const ProjectsSection = () => {
                 setShowAll(false);
               }}
               className={cn(
-                "px-4 py-2 text-[10px] uppercase tracking-[0.2em] font-bold border transition-all duration-300",
+                "shrink-0 whitespace-nowrap px-4 py-2 text-[10px] uppercase tracking-[0.2em] font-bold border transition-all duration-300",
                 activeCategory === category
                   ? "bg-indigo-500/20 border-indigo-500 text-indigo-300 shadow-[0_0_12px_rgba(99,102,241,0.3)]"
                   : "bg-slate-900 border-slate-800 text-slate-500 hover:border-indigo-500/40 hover:text-slate-300",

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Agentic blog curator graph">
+  <defs><clipPath id="bc-clip"><rect width="800" height="450"/></clipPath></defs>
+  <g clip-path="url(#bc-clip)">
+    <rect width="800" height="450" fill="#020617"/>
+    <g stroke="#1e293b" stroke-width="1" opacity=".5">
+      <path d="M0 112 H800 M0 224 H800 M0 336 H800"/>
+      <path d="M200 0 V450 M400 0 V450 M600 0 V450"/>
+    </g>
+
+    <text x="400" y="80" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
+      font-size="38" fill="#f8fafc" letter-spacing="-1">Agentic blog curator</text>
+    <text x="400" y="106" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+      font-size="11" fill="#64748b" letter-spacing="3">LANGGRAPH &#183; ORCHESTRATOR &#8594; WORKERS</text>
+
+    <!-- edges -->
+    <g stroke="#6366f1" stroke-opacity=".45" fill="none" stroke-width="1.5">
+      <path d="M152 206 H208"/>
+      <path d="M312 206 H368"/>
+      <path d="M472 206 C508 206 508 164 544 164"/>
+      <path d="M472 206 H544"/>
+      <path d="M472 206 C508 206 508 248 544 248"/>
+      <path d="M656 164 C692 164 692 206 716 206" stroke-dasharray="4 4"/>
+      <path d="M656 206 H716" stroke-dasharray="4 4"/>
+      <path d="M656 248 C692 248 692 206 716 206" stroke-dasharray="4 4"/>
+    </g>
+
+    <!-- nodes -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1">
+      <g>
+        <rect x="56" y="188" width="96" height="36" fill="#0f172a" stroke="#6366f1" stroke-opacity=".6"/>
+        <text x="104" y="211" text-anchor="middle" fill="#a5b4fc">router</text>
+      </g>
+      <g>
+        <rect x="208" y="188" width="104" height="36" fill="#0f172a" stroke="#334155"/>
+        <text x="260" y="211" text-anchor="middle" fill="#94a3b8">research</text>
+      </g>
+      <g>
+        <rect x="368" y="188" width="104" height="36" fill="#0f172a" stroke="#334155"/>
+        <text x="420" y="211" text-anchor="middle" fill="#94a3b8">planner</text>
+      </g>
+      <g fill="#0f172a" stroke="#334155">
+        <rect x="544" y="146" width="112" height="36"/>
+        <rect x="544" y="188" width="112" height="36"/>
+        <rect x="544" y="230" width="112" height="36"/>
+      </g>
+      <g text-anchor="middle" fill="#94a3b8">
+        <text x="600" y="169">writer &#183; 1</text>
+        <text x="600" y="211">writer &#183; 2</text>
+        <text x="600" y="253">writer &#183; 3</text>
+      </g>
+      <g>
+        <rect x="716" y="188" width="36" height="36" fill="#0f172a" stroke="#6366f1" stroke-opacity=".6"/>
+        <text x="734" y="211" text-anchor="middle" fill="#a5b4fc">&#8721;</text>
+      </g>
+    </g>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#64748b" letter-spacing="2">
+      <text x="56" y="330">closed_book / hybrid / open_book</text>
+      <text x="56" y="356" fill="#6366f1" opacity=".8">&#9679; streaming progress &#8594; cited markdown</text>
+    </g>
+    <g fill="none" stroke="#334155">
+      <rect x="616" y="310" width="136" height="54"/>
+    </g>
+    <text x="684" y="332" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+      font-size="11" fill="#94a3b8" letter-spacing="2">DOCKERIZED</text>
+    <text x="684" y="351" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+      font-size="10" fill="#475569" letter-spacing="1">docker hub</text>
+  </g>
+</svg>

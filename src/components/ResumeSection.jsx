@@ -89,10 +89,6 @@ const ResumeSection = () => {
       >
         {/* Header */}
         <motion.div variants={itemVariants} className="mb-14">
-          <div className="flex items-center gap-2 text-indigo-500 text-[10px] tracking-widest uppercase mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-ping" />
-            journey.log
-          </div>
           <h2 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-slate-100">
             Experience & Education
           </h2>
