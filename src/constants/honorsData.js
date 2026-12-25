@@ -19,7 +19,7 @@ export const awards = [
     certificate: codefestCertificate,
     certificateCaption:
       "Certificate of Achievement, CodeFest 2026 Grand Finale (Bachelor's Track), held 17-19 November 2026.",
-    link: "https://www.linkedin.com/in/rabin-poudel",
+    link: "https://lnkd.in/p/gc_sfmhd",
     tags: ["SDG 11", "Urban planning", "National"],
   },
   {
